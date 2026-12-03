@@ -1,0 +1,42 @@
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:#0a0a0a;color:#f2eee6;font-family:Arial,sans-serif;text-align:center}h1{font-size:42px;font-weight:900;letter-spacing:6px;margin:10px 0 0}h2{font-size:20px;letter-spacing:5px;color:#d62839;margin:8px 0 24px}canvas{display:block;width:100%;max-width:960px;height:auto;aspect-ratio:16/9;background:#191919;border:2px solid #d62839;margin:0 auto}p{font-size:12px;letter-spacing:2px;color:#999;margin-top:20px}
+
+#gameArea{max-width:960px;margin:auto}#touchControls{display:none}body.touch #touchControls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px auto;touch-action:none;user-select:none;-webkit-user-select:none}#touchControls .move{display:flex;gap:8px}#touchControls button{min-width:56px;min-height:48px;padding:8px 14px;border:2px solid #d62839;border-radius:8px;background:#21171c;color:#f2eee6;font:bold 16px Arial;touch-action:none;-webkit-tap-highlight-color:transparent}#touchControls button.active{background:#d62839}#touchStart:disabled{visibility:hidden}body.touch #keyboardHelp{display:none}body.touch{padding:8px}body.touch h1{font-size:clamp(20px,5vw,32px);margin:0;letter-spacing:3px}body.touch h2{font-size:14px;margin:4px 0 8px;letter-spacing:3px}body.touch canvas{touch-action:none} @media (orientation:landscape) and (max-height:600px){body.touch h1,body.touch h2{display:none}body.touch #gameArea{width:min(100%,calc((100vh - 80px)*16/9));width:min(100%,calc((100dvh - 80px)*16/9))}}
+
+/* Mobile landscape optimization */
+@media (orientation: landscape) and (max-height: 600px) {
+    body.touch {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    body.touch #gameArea {
+        position: relative;
+        width: min(100%, calc(100vh * 16 / 9));
+        width: min(100%, calc(100dvh * 16 / 9));
+        max-width: none;
+    }
+
+    body.touch canvas {
+        width: 100%;
+        max-width: none;
+    }
+
+    body.touch #touchControls {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        margin: 0;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    body.touch #touchControls button {
+        pointer-events: auto;
+        background: rgba(15, 15, 15, 0.55);
+    }
+
+    body.touch #touchControls button.active {
+        background: rgba(214, 40, 57, 0.85);
+    }
+}
